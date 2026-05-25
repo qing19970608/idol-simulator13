@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, shrink-to-fit=yes">
+  <title>闪闪发光的我 · 偶像养成</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background: #0a0a0f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 8px;
+    }
+    .phone {
+      width: 100%;
+      max-width: 420px;
+      height: 92vh;
+      background: #12121a;
+      border-radius: 44px;
+      overflow: hidden;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.8);
+      display: flex;
+      flex-direction: column;
+      border: 2px solid #2a2a38;
+      position: relative;
+    }
+    .status-bar {
+      padding: 14px 20px 8px;
+      display: flex;
+      justify-content: space-between;
+      color: #fff;
+      background: #0d0d14;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .app-header {
+      background: linear-gradient(135deg, #f9e076, #d4943a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 2px;
+    }
+    .screen {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background: #15151f;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: #1e1e2c;
+      border-radius: 24px;
+      padding: 18px;
+      color: #eee;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      border: 1px solid #33334a;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .stat-box {
+      background: #2a2a3a;
+      border-radius: 18px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 22px;
+      font-weight: 700;
+      color: #f5b84c;
+    }
+    button {
+      background: #2f2f42;
+      border: none;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      margin: 4px;
+      cursor: pointer;
+      border: 1px solid #4a4a62;
+    }
+    button.primary {
+      background: #f0b34b;
+      color: #0a0a0a;
+      border: none;
+    }
+    button.danger {
+      background: #b03a3a;
+      border-color: #d44;
+    }
+    .flex-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    input, textarea, select {
+      background: #10101a;
+      border: 1px solid #3a3a52;
+      border-radius: 16px;
+      padding: 12px;
+      color: white;
+      width: 100%;
+      margin: 8px 0;
+      font-size: 14px;
+    }
+    .chat-bubble {
+      background: #2e2e42;
+      padding: 10px 14px;
+      border-radius: 18px;
+      margin: 6px 0;
+      max-width: 85%;
+      font-size: 14px;
+    }
+    .fan-msg { background: #39395a; align-self: flex-start; }
+    .my-msg { background: #f0b34b; color: #0a0a0a; align-self: flex-end; }
+    .private-msg { background: #4a2e2e; border-left: 4px solid #ff5555; color: #ffb3b3; }
+    .nav-bar {
+      display: flex;
+      justify-content: space-around;
+      background: #1a1a2a;
+      padding: 12px 4px;
+      border-top: 1px solid #2e2e3e;
+    }
+    .nav-item {
+      color: #aaa;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      flex: 1;
+      cursor: pointer;
+    }
+    .nav-item.active { color: #f0b34b; }
+    .popup-overlay {
+      position: fixed;
+      top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+    .popup-box {
+      background: #1c0f0f;
+      border: 2px solid #ff4444;
+      border-radius: 24px;
+      padding: 20px;
+      width: 85%;
+      color: white;
+    }
+    .schedule-scroll {
+      display: flex;
+      overflow-x: auto;
+      gap: 12px;
+      padding: 8px 0;
+    }
+    .schedule-card {
+      min-width: 140px;
+      background: #2a2a3a;
+      border-radius: 20px;
+      padding: 12px;
+      flex-shrink: 0;
+    }
+    .color-option {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-block;
+      margin: 4px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .color-option.selected { border-color: white; }
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+<div class="phone" id="phoneFrame">
+  <div class="status-bar">
+    <span>✨ 闪闪发光的我</span>
+    <span class="app-header">IDOL</span>
+  </div>
+  <div class="screen" id="appScreen"></div>
+  <div class="nav-bar" id="navBar">
+    <div class="nav-item active" data-page="home">🏠主页</div>
+    <div class="nav-item" data-page="chat">💬微信</div>
+    <div class="nav-item" data-page="weibo">🌐微博</div>
+    <div class="nav-item" data-page="schedule">📋外务</div>
+    <div class="nav-item" data-page="more">⚙️更多</div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'shining_idol_v5';
+  let idol = {
+    name: '林闪耀', avatar: '✨', fanName: '小星光', color: '#FFD966', gender: '女',
+    trueFans: 1200, love: 72, fame: 45, blackFans: 80, sasaeng: 5,
+    level: '糊豆',
+    chatSessions: [],
+    weiboPosts: [],
+    privateMsgs: [],
+    career: [],
+  };
+  let currentPage = 'home';
+  let activeChatSession = null; // 当前打开的聊天会话索引
+
+  function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(idol)); }
+  function loadData() {
+    let saved = localStorage.getItem(STORAGE_KEY);
+    if(saved) { try { idol = {...idol, ...JSON.parse(saved)}; } catch(e){} }
+    updateLevel();
+  }
+  function updateLevel() {
+    let f = idol.fame;
+    if(f<20) idol.level='糊豆'; else if(f<50) idol.level='小有名气'; else if(f<80) idol.level='二线'; else if(f<150) idol.level='一线'; else idol.level='顶流';
+  }
+
+  function renderPage(page) {
+    currentPage = page;
+    updateLevel(); saveData();
+    const screen = document.getElementById('appScreen');
+    if(!screen) return;
+    switch(page) {
+      case 'home': renderHome(screen); break;
+      case 'chat': renderChat(screen); break;
+      case 'weibo': renderWeibo(screen); break;
+      case 'schedule': renderSchedule(screen); break;
+      case 'more': renderMore(screen); break;
+    }
+    document.querySelectorAll('.nav-item').forEach(el => {
+      el.classList.remove('active');
+      if(el.dataset.page === page) el.classList.add('active');
+    });
+  }
+
+  // ---------- 主页 ----------
+  function renderHome(container) {
+    container.innerHTML = `
+      <div class="card">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="font-size:44px;">${idol.avatar}</div>
+          <div><h2 style="color:${idol.color}">${idol.name}</h2><div>${idol.fanName} · ${idol.level} · ${idol.gender}</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stat-grid">
+          <div class="stat-box"><span class="stat-num">${idol.trueFans}</span><div>真爱粉</div></div>
+          <div class="stat-box"><span class="stat-num">${idol.love}%</span><div>喜爱值</div></div>
+          <div class="stat-box"><span class="stat-num">${idol.fame}</span><div>名气</div></div>
+          <div class="stat-box"><span class="stat-num">${idol.blackFans}</span><div>黑粉</div></div>
+          <div class="stat-box"><span class="stat-num" style="color:#ff6666">${idol.sasaeng}</span><div>私生</div></div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------- 微信式粉丝私信（独立聊天框+返回）----------
+  function renderChat(container) {
+    if (activeChatSession !== null) {
+      renderChatDetail(container);
+      return;
+    }
+    container.innerHTML = `
+      <div class="card"><h3>💬 粉丝私信</h3>
+        <div id="chatListArea">${idol.chatSessions.map((s,i)=>`
+          <div onclick="openChatSession(${i})" style="padding:12px; background:#2a2a3a; border-radius:16px; margin:8px 0; cursor:pointer;">
+            <strong>${s.fanName}</strong> <span style="color:#aaa; font-size:12px;">${s.tag}</span>
+            <div style="font-size:13px; color:#ccc;">${s.messages.slice(-1)[0]?.text || '新会话'}</div>
+          </div>`).join('')}</div>
+        <p style="color:#aaa; font-size:12px;">粉丝会不定时主动发来消息</p>
+      </div>
+    `;
+  }
+
+  function renderChatDetail(container) {
+    let session = idol.chatSessions[activeChatSession];
+    if(!session) { activeChatSession = null; renderPage('chat'); return; }
+    container.innerHTML = `
+      <div class="card" style="flex:1; display:flex; flex-direction:column;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <button onclick="closeChatSession()" style="background:none; border:none; color:#f0b34b; font-size:16px;">← 返回</button>
+          <strong>${session.fanName} (${session.tag})</strong>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          ${session.messages.map(m=>`<div class="chat-bubble ${m.from===idol.name?'my-msg':'fan-msg'}"><strong>${m.from}:</strong> ${m.text}</div>`).join('')}
+        </div>
+        <div class="flex-row" style="margin-top:8px;">
+          <input id="chatInput" placeholder="输入回复..." style="flex:1;">
+          <button id="sendChatMsg" class="primary">发送</button>
+        </div>
+        <button id="endChatBtn" style="margin-top:4px;">结束聊天</button>
+      </div>
+    `;
+    document.getElementById('sendChatMsg').onclick = ()=>{
+      let input = document.getElementById('chatInput');
+      if(input && input.value.trim()) {
+        session.messages.push({from: idol.name, text: input.value.trim()});
+        // 粉丝延续话题
+        let replies = ['嗯嗯','继续说','好开心','我也这么觉得','今天真美好'];
+        session.messages.push({from: session.fanName, text: replies[Math.floor(Math.random()*replies.length)]});
+        idol.love = Math.min(100, idol.love+1);
+        saveData();
+        renderChatDetail(container);
+      }
+    };
+    document.getElementById('endChatBtn').onclick = ()=>{ closeChatSession(); };
+  }
+
+  window.openChatSession = function(idx) {
+    activeChatSession = idx;
+    renderPage('chat');
+  };
+  window.closeChatSession = function() {
+    activeChatSession = null;
+    renderPage('chat');
+  };
+
+  function autoFanMessage() {
+    if (Math.random() < 0.4) return;
+    const tags = ['事业粉','妈粉','唯粉','梦女','嬷嬷粉'];
+    const tag = tags[Math.floor(Math.random()*tags.length)];
+    const names = ['小星星','爱闪','守护者','月光','甜甜'];
+    const fanName = names[Math.floor(Math.random()*names.length)] + '·'+tag;
+    idol.chatSessions.push({
+      fanName, tag,
+      messages: [{from: fanName, text: ['今天舞台绝了！','记得吃饭呀','只看着你'][Math.floor(Math.random()*3)]}]
+    });
+    saveData();
+    if(currentPage === 'chat' && activeChatSession===null) renderPage('chat');
+  }
+  setInterval(autoFanMessage, 22000);
+
+  // ---------- 微博 ----------
+  function renderWeibo(container) {
+    container.innerHTML = `
+      <div class="card"><h3>🐦 微博</h3>
+        <select id="weiboType"><option>自拍</option><option>美食</option><option>舞台</option></select>
+        <input id="weiboText" placeholder="写微博..."><button id="postWeiboBtn" class="primary">发布</button>
+      </div>
+      <div class="card">${idol.weiboPosts.slice(0,5).map(p=>`<div style="padding:8px; background:#252535; border-radius:16px; margin:6px 0;">${p.text} 👍${p.likes}</div>`).join('')}</div>
+    `;
+    document.getElementById('postWeiboBtn').onclick = ()=>{
+      let text = document.getElementById('weiboText').value;
+      if(text) { idol.weiboPosts.unshift({id:Date.now(), text, likes:Math.floor(Math.random()*200)}); idol.fame+=1; saveData(); renderPage('weibo'); }
+    };
+  }
+
+  // ---------- 外务 ----------
+  function renderSchedule(container) {
+    let shows = Array.from({length:12}, (_,i)=>({name:['综艺飞行','杂志','代言'][i%3], fame:5+Math.floor(Math.random()*10)}));
+    container.innerHTML = `
+      <div class="card"><h3>📋 外务</h3><button id="refreshSchedule" class="primary">🔁 刷新</button>
+        <div class="schedule-scroll">${shows.map(s=>`<div class="schedule-card"><strong>${s.name}</strong><br>名气+${s.fame}<br><button onclick="applySchedule('${s.name}')">申请</button></div>`).join('')}</div>
+      </div>
+    `;
+    document.getElementById('refreshSchedule').onclick = ()=> renderPage('schedule');
+  }
+  window.applySchedule = (name)=>{ idol.fame+=3; saveData(); alert(`已申请${name}`); renderPage('schedule'); };
+
+  // ---------- 更多设置（性别+应援色选项）----------
+  function renderMore(container) {
+    const colors = ['#FFD966','#FF6B6B','#4ECDC4','#A37EBA','#F7DC6F','#85C1E9'];
+    container.innerHTML = `
+      <div class="card"><h3>⚙️ 个人设置</h3>
+        <label>艺名</label><input id="editName" value="${idol.name}">
+        <label>粉丝名</label><input id="editFanName" value="${idol.fanName}">
+        <label>性别</label>
+        <select id="editGender"><option ${idol.gender==='女'?'selected':''}>女</option><option ${idol.gender==='男'?'selected':''}>男</option></select>
+        <label>应援色</label>
+        <div id="colorPicker">${colors.map(c=>`<span class="color-option ${idol.color===c?'selected':''}" style="background:${c};" onclick="selectColor('${c}')"></span>`).join('')}</div>
+        <button id="saveSettings" class="primary">保存</button>
+        <button id="resetBtn" class="danger">重置存档</button>
+      </div>
+    `;
+    document.getElementById('saveSettings').onclick = ()=>{
+      idol.name = document.getElementById('editName').value || idol.name;
+      idol.fanName = document.getElementById('editFanName').value || idol.fanName;
+      idol.gender = document.getElementById('editGender').value;
+      saveData(); renderPage('more');
+    };
+    document.getElementById('resetBtn').onclick = ()=>{ if(confirm('重置？')){ localStorage.removeItem(STORAGE_KEY); location.reload(); }};
+  }
+  window.selectColor = function(color) {
+    idol.color = color;
+    saveData();
+    document.querySelectorAll('.color-option').forEach(el => el.classList.remove('selected'));
+    document.querySelector(`.color-option[style*="${color}"]`)?.classList.add('selected');
+  };
+
+  document.getElementById('navBar').addEventListener('click', (e)=> {
+    let page = e.target.dataset.page;
+    if(page) renderPage(page);
+  });
+
+  loadData(); renderPage('home');
+</script>
+</body>
+</html>
